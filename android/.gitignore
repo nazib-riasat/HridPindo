@@ -1,0 +1,19 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+# `/build` only matches android/build — NOT app/build or shared/build. Without
+# the unanchored rule below, `android/shared/build/` was tracked (645 files of
+# build output committed as source, 2026-07-24).
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Firebase config. Google classes this as non-secret, but it names the project,
+# carries an API key and identifies the app — and after A7 this project does not
+# put Google config in git. Each developer downloads their own from the console.
+app/google-services.json

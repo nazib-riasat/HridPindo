@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Camera-PPG (Phase 1.5): rear camera + flash for fingertip heart-rate capture -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <!-- Step counter (Phase 1.5): 6MWT / calibration walk -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- Health Connect (Phase 1.5 passive walk monitor): READ-only step history -->
+    <uses-permission android:name="android.permission.health.READ_STEPS" />
+    <!-- Video consultations (Agora): microphone + audio routing; CAMERA is declared above -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- BLE heart-rate strap (Block 2): Polar H10 / any GATT Heart Rate Service device.
+         minSdk 31 ⇒ the modern runtime pair; scans are for pairing, not location. -->
+    <!-- Companion device: the system watches for the strap and wakes us when it
+         is put on (Block 3.11). The association is what makes starting the
+         connectedDevice foreground service from that callback legal on 12+ —
+         without it, Android throws ForegroundServiceStartNotAllowedException. -->
+    <uses-feature android:name="android.software.companion_device_setup" android:required="false" />
+    <!-- The permission that actually authorises presence observation. Without it
+         startObservingDevicePresence throws SecurityException and the system
+         never watches for the strap, so nothing ever wakes the app — observed on
+         device 2026-08-07 as "re-registered presence observation for 0/1"
+         (IMPROVEMENTS C27). The three REQUEST_COMPANION_* permissions below do
+         NOT cover it; they govern what the app may do once woken. -->
+    <uses-permission android:name="android.permission.REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE" />
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND" />
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_USE_DATA_IN_BACKGROUND" />
+    <uses-permission android:name="android.permission.REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <!-- connectedDevice foreground service keeps the strap link alive while a session
+         records with the screen off / phone pocketed (plan §4.1, Android 14/15 rules). -->
+    <!-- Held only while a wear is actually capturing (HrForegroundService), so the
+         CPU cannot sleep between BLE frames and drop samples. Released on stop and
+         in onDestroy, and time-limited so a leak cannot drain a patient's battery. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Alarms do not survive a reboot; without this a patient silently stops
+         being reminded after restarting their phone. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- OEM battery killers pause background BLE (plan §4.1 mitigation #2). The strap
+         screen offers the exemption dialog so pocketed live sessions keep recording.
+         Note: Google Play restricts this permission — justified here as health monitoring. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Health Connect package visibility (required to detect/launch the provider on Android 11+) -->
+    <queries>
+        <package android:name="com.google.android.apps.healthdata" />
+    </queries>
+
+    <!-- allowBackup=false: keep the Supabase session token + health prefs out of
+         device/cloud backups (health app hardening; IMPROVEMENTS A6). -->
+    <application
+        android:name=".HpApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HridPindo">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.HridPindo"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- OAuth (Google) deep-link redirect: hridpindo://login -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="hridpindo" android:host="login" />
+            </intent-filter>
+            <!-- Health Connect privacy-rationale entry point on Android 13 and lower (HC is a
+                 separate APK there). MainActivity renders the standalone HcPrivacyScreen. -->
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Health Connect privacy-rationale entry point on Android 14+ (HC is in the platform). -->
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Keeps the BLE strap session alive while backgrounded (Block 2, plan §4.1). -->
+        <!-- Bound by the SYSTEM when the associated strap comes into range,
+             including when our process is not running. exported + the platform
+             permission are both required: only the system may bind it. -->
+        <service
+            android:name=".data.ble.StrapPresenceService"
+            android:exported="true"
+            android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE">
+            <intent-filter>
+                <action android:name="android.companion.CompanionDeviceService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".data.ble.HrForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Shares the research-session CSV exports (app-private files/study/). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Block 3.4b: FCM wake-up. Data-only messages, so this service is the
+             ONLY handler — there is no notification for Android to display on
+             our behalf, which is exactly what we want (nothing on a lock screen,
+             and our code runs). -->
+        <service
+            android:name=".data.ble.PushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+
+        <!-- Medication reminders: entirely on-device (no server, no push), so
+             they fire with no signal and no data balance. -->
+        <receiver android:name=".data.MedReminderReceiver" android:exported="false" />
+        <receiver android:name=".data.TestReminderReceiver" android:exported="false" />
+        <receiver android:name=".data.BootRescheduleReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

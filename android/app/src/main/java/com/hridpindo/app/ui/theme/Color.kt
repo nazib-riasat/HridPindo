@@ -1,0 +1,111 @@
+package com.hridpindo.app.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Calm-clinical palettes — values mirror src/styles/global.css EXACTLY:
+// 3 skins (Daylight teal · Quiet periwinkle · Hearth terracotta) × light/dark,
+// the same 6 themes as the web app. Quiet is the default skin.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── Daylight · Light (default) ──
+val DayBg         = Color(0xFFEEF2F4)
+val DaySurface    = Color(0xFFFFFFFF)
+val DaySurfaceAlt = Color(0xFFF4F8F9)
+val DaySunk       = Color(0xFFEAF0F2)
+val DayInk        = Color(0xFF16252B)
+val DayInk2       = Color(0xFF52666E)
+val DayInk3       = Color(0xFF8499A0)
+val DayBorder     = Color(0xFFDCE6E9)
+val DayAccent     = Color(0xFF2C8295)
+val DayAccentSoft = Color(0xFFE1EEF1)
+val DayAccentInk  = Color(0xFF1C6072)
+val DayOnAccent   = Color(0xFFFFFFFF)
+val DayGood       = Color(0xFF2E8A6A); val DayGoodSoft  = Color(0xFFE0F0EA)
+val DayWarn       = Color(0xFFC98A2E); val DayWarnSoft  = Color(0xFFF6EBD8)
+val DayAlert      = Color(0xFFC8584E); val DayAlertSoft = Color(0xFFF6E4E2)
+
+// ── Daylight · Dark ──
+val DayDarkBg         = Color(0xFF0C1417)
+val DayDarkSurface    = Color(0xFF13201F)
+val DayDarkSurfaceAlt = Color(0xFF172726)
+val DayDarkSunk       = Color(0xFF0F1B1C)
+val DayDarkInk        = Color(0xFFE7F0F1)
+val DayDarkInk2       = Color(0xFF9CB0B4)
+val DayDarkInk3       = Color(0xFF67807F)
+val DayDarkBorder     = Color(0xFF23332F)
+val DayDarkAccent     = Color(0xFF56B7C9)
+val DayDarkAccentSoft = Color(0xFF16302E)
+val DayDarkAccentInk  = Color(0xFF9FE0EB)
+val DayDarkOnAccent   = Color(0xFF06201F)
+val DayDarkGood       = Color(0xFF5CC79A); val DayDarkGoodSoft  = Color(0xFF142A24)
+val DayDarkWarn       = Color(0xFFE0AE5E); val DayDarkWarnSoft  = Color(0xFF2A2316)
+val DayDarkAlert      = Color(0xFFE08178); val DayDarkAlertSoft = Color(0xFF2C1A18)
+
+// ── Quiet · Light (current default skin) ──
+val QuietBg         = Color(0xFFF1F0EE)
+val QuietSurface    = Color(0xFFFBFAF8)
+val QuietSurfaceAlt = Color(0xFFF4F3F0)
+val QuietSunk       = Color(0xFFECEAE6)
+val QuietInk        = Color(0xFF211F1C)
+val QuietInk2       = Color(0xFF605C55)
+val QuietInk3       = Color(0xFF938E85)
+val QuietBorder     = Color(0xFFE2DFD9)
+val QuietAccent     = Color(0xFF5B6BB5)
+val QuietAccentSoft = Color(0xFFE7E8F4)
+val QuietAccentInk  = Color(0xFF414F95)
+val QuietOnAccent   = Color(0xFFFFFFFF)
+val QuietGood       = Color(0xFF4F7E5C); val QuietGoodSoft  = Color(0xFFE6EEE7)
+val QuietWarn       = Color(0xFFB0823A); val QuietWarnSoft  = Color(0xFFF1E8D6)
+val QuietAlert      = Color(0xFFB65A52); val QuietAlertSoft = Color(0xFFF2E2E0)
+
+// ── Hearth · Light ──
+val HearthBg         = Color(0xFFF0E9DF)
+val HearthSurface    = Color(0xFFFBF6EF)
+val HearthSurfaceAlt = Color(0xFFF4EDE2)
+val HearthSunk       = Color(0xFFEBE2D5)
+val HearthInk        = Color(0xFF2E2820)
+val HearthInk2       = Color(0xFF6B6055)
+val HearthInk3       = Color(0xFF9C9082)
+val HearthBorder     = Color(0xFFE4D9C9)
+val HearthAccent     = Color(0xFFC06A4E)
+val HearthAccentSoft = Color(0xFFF3E2DA)
+val HearthAccentInk  = Color(0xFF9A4F36)
+val HearthOnAccent   = Color(0xFFFFFFFF)
+val HearthGood       = Color(0xFF6E8A5A); val HearthGoodSoft  = Color(0xFFE9EEDF)
+val HearthWarn       = Color(0xFFC2913C); val HearthWarnSoft  = Color(0xFFF4EAD3)
+val HearthAlert      = Color(0xFFBC5848); val HearthAlertSoft = Color(0xFFF4E0DB)
+
+// ── Hearth · Dark ──
+val HearthDarkBg         = Color(0xFF171108)
+val HearthDarkSurface    = Color(0xFF221B11)
+val HearthDarkSurfaceAlt = Color(0xFF2A2115)
+val HearthDarkSunk       = Color(0xFF1C150C)
+val HearthDarkInk        = Color(0xFFEFE7DA)
+val HearthDarkInk2       = Color(0xFFAC9F8C)
+val HearthDarkInk3       = Color(0xFF7A6E5C)
+val HearthDarkBorder     = Color(0xFF352A1B)
+val HearthDarkAccent     = Color(0xFFE08D6E)
+val HearthDarkAccentSoft = Color(0xFF2E2014)
+val HearthDarkAccentInk  = Color(0xFFF2B79E)
+val HearthDarkOnAccent   = Color(0xFF2A1408)
+val HearthDarkGood       = Color(0xFF9DB87F); val HearthDarkGoodSoft  = Color(0xFF212818)
+val HearthDarkWarn       = Color(0xFFDCAE5C); val HearthDarkWarnSoft  = Color(0xFF2A2114)
+val HearthDarkAlert      = Color(0xFFE0887A); val HearthDarkAlertSoft = Color(0xFF2C1A14)
+
+// ── Quiet · Dark ──
+val QuietDarkBg         = Color(0xFF15140F)
+val QuietDarkSurface    = Color(0xFF1F1E19)
+val QuietDarkSurfaceAlt = Color(0xFF26241E)
+val QuietDarkSunk       = Color(0xFF1A1914)
+val QuietDarkInk        = Color(0xFFEDEAE2)
+val QuietDarkInk2       = Color(0xFFA6A199)
+val QuietDarkInk3       = Color(0xFF736E66)
+val QuietDarkBorder     = Color(0xFF312E27)
+val QuietDarkAccent     = Color(0xFF929DE0)
+val QuietDarkAccentSoft = Color(0xFF22243A)
+val QuietDarkAccentInk  = Color(0xFFC2C8F2)
+val QuietDarkOnAccent   = Color(0xFF12152B)
+val QuietDarkGood       = Color(0xFF7FB089); val QuietDarkGoodSoft  = Color(0xFF1C271D)
+val QuietDarkWarn       = Color(0xFFD4A862); val QuietDarkWarnSoft  = Color(0xFF272015)
+val QuietDarkAlert      = Color(0xFFD78981); val QuietDarkAlertSoft = Color(0xFF2A1B19)

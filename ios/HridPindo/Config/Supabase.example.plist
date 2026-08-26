@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Copy this file to Supabase.plist (same folder) and fill in the values from
+     android/local.properties / the Supabase dashboard. Supabase.plist is
+     gitignored — the anon key is public by design (RLS enforces access) but we
+     keep it out of VCS, matching local.properties on Android. -->
+<dict>
+	<key>SUPABASE_URL</key>
+	<string>https://YOUR-PROJECT-REF.supabase.co</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>YOUR-ANON-KEY</string>
+</dict>
+</plist>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">HridPindo</string>
+    <!-- Strap-session foreground-service notification (system-locale resources;
+         the in-app i18n toggle doesn't reach Notification text). -->
+    <string name="hr_channel_name">Heart-rate monitoring</string>
+    <string name="hr_service_title">HridPindo — heart-rate session</string>
+    <string name="hr_service_running">Connected to your heart-rate strap</string>
+    <string name="auto_wear_channel">Automatic recording</string>
+    <string name="auto_wear_consent_title">Recording did not start</string>
+    <string name="auto_wear_consent_body">Your strap is connected, but we do not have your permission to record yet. Open HridPindo to review and give it.</string>
+    <string name="auto_detect_title">Was that your exercise?</string>
+    <plurals name="auto_detect_body">
+        <item quantity="one">We noticed some activity while you were wearing the strap. Tap to tell us whether it was your rehab session.</item>
+        <item quantity="other">We noticed %d periods of activity while you were wearing the strap. Tap to tell us which were your rehab sessions.</item>
+    </plurals>
+    <string name="auto_wear_refused_title">Recording could not start</string>
+    <string name="auto_wear_refused_body">Your strap is connected, but the recording could not be started. Open HridPindo to see why.</string>
+</resources>

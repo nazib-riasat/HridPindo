@@ -1,0 +1,335 @@
+/* ══════════════════════════════════════════════════
+   HridPindo — Global Styles (LocoHeartSync design system)
+   3 skins × light/dark = 6 themes, exact reference colors.
+   Skin is set via  <html data-skin="daylight|quiet|hearth">
+   Mode is set via  <html data-theme="light|dark">
+   ──────────────────────────────────────────────────
+   Raw tokens (--accent, --surface, --ink…) are defined per skin/mode below.
+   Brand/back-compat aliases (--teal, --green, --success…) resolve to the raw
+   tokens, so every existing call-site re-skins automatically.
+   ══════════════════════════════════════════════════ */
+
+:root {
+  /* ── default raw palette = Daylight · Light ── */
+  --bg: #EEF2F4;
+  --surface: #FFFFFF;
+  --surface-alt: #F4F8F9;
+  --sunk: #EAF0F2;
+  --ink: #16252B;
+  --ink2: #52666E;
+  --ink3: #8499A0;
+  --border-c: #DCE6E9;
+  --accent: #2C8295;
+  --accent-soft: #E1EEF1;
+  --accent-ink: #1C6072;
+  --on-accent: #FFFFFF;
+  --good: #2E8A6A;  --good-soft: #E0F0EA;
+  --warn: #C98A2E;  --warn-soft: #F6EBD8;
+  --alert: #C8584E; --alert-soft: #F6E4E2;
+  --ring: #2C8295;
+
+  color-scheme: light;
+
+  /* ── semantic aliases (resolve to the active skin's raw tokens) ── */
+  --teal: var(--accent);
+  --teal-dark: var(--accent-ink);
+  --teal-light: var(--accent-soft);
+  --teal-50: var(--accent-soft);
+  --green: var(--accent-ink);          /* gradient partner → accent→accent-ink */
+  --green-light: var(--good-soft);
+
+  --bg-card: var(--surface);
+  --bg-sidebar: var(--surface);
+  --bg-subtle: var(--surface-alt);
+  --bg-muted: var(--sunk);
+
+  --text: var(--ink);
+  --text-secondary: var(--ink2);
+  --text-muted: var(--ink3);
+  --label: var(--ink2);
+
+  --border: var(--border-c);
+  --border-focus: var(--accent);
+  --border-strong: var(--border-c);
+
+  --danger: var(--alert);   --danger-light: var(--alert-soft);
+  --warning: var(--warn);   --warning-light: var(--warn-soft);
+  --success: var(--good);   --success-light: var(--good-soft);
+
+  /* ── structural tokens (shared across all themes) ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(15,30,40,0.05);
+  --shadow-md: 0 4px 14px rgba(15,30,40,0.07);
+  --shadow-lg: 0 14px 34px rgba(15,30,40,0.10);
+  --shadow-accent: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent);
+  --shadow-teal: 0 8px 24px color-mix(in srgb, var(--accent) 22%, transparent);
+
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+
+  --sidebar-width: 260px;
+  --header-height: 64px;
+
+  /* ── Chart series palette ────────────────────────────────────────────────
+     Okabe-Ito, the standard colourblind-safe qualitative set: distinguishable
+     under deuteranopia, protanopia and tritanopia, which together affect about
+     1 in 12 men. A clinician reading two overlaid traces must be able to tell
+     them apart, and the usual red/green pairing is exactly the one that fails.
+
+     Ordered by how well each holds against this background, so a two-series
+     chart uses the two strongest. Yellow sits late deliberately — it is the
+     weakest on a light ground and is never reached by a chart with few series. */
+  --series-1: #0072b2;   /* blue */
+  --series-2: #d55e00;   /* vermillion */
+  --series-3: #009e73;   /* bluish green */
+  --series-4: #cc79a7;   /* reddish purple */
+  --series-5: #56b4e9;   /* sky blue */
+  --series-6: #8c6d1f;   /* dark ochre — darkened from Okabe-Ito yellow for light bg */
+  --series-7: #3b3b3b;   /* near-black */
+  --grid-line: rgba(20, 30, 44, 0.10);
+  --chart-ink: #16202c;
+}
+
+/* ════════ Daylight · Dark (also the default dark skin) ════════ */
+:root[data-theme="dark"] {
+  --bg: #0C1417;
+  --surface: #13201F;
+  --surface-alt: #172726;
+  --sunk: #0F1B1C;
+  --ink: #E7F0F1;
+  --ink2: #9CB0B4;
+  --ink3: #67807F;
+  --border-c: #23332F;
+  --accent: #56B7C9;
+  --accent-soft: #16302E;
+  --accent-ink: #9FE0EB;
+  --on-accent: #06201F;
+  --good: #5CC79A;  --good-soft: #142A24;
+  --warn: #E0AE5E;  --warn-soft: #2A2316;
+  --alert: #E08178; --alert-soft: #2C1A18;
+  --ring: #56B7C9;
+
+  color-scheme: dark;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.35);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.45);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.55);
+  --shadow-accent: 0 6px 16px rgba(0,0,0,0.5);
+  --shadow-teal: 0 8px 24px rgba(0,0,0,0.55);
+
+  /* Chart series, re-lit for a dark ground: the same hues, raised in lightness
+     so they keep their separation against a dark background instead of sinking
+     into it. Hue order is preserved, so a series keeps its colour across themes
+     and a doctor switching modes does not have to relearn the chart. */
+  --series-1: #6cb6ff;
+  --series-2: #ff9d5c;
+  --series-3: #4fd6a8;
+  --series-4: #f2a3c7;
+  --series-5: #9ad4f5;
+  --series-6: #e8c765;
+  --series-7: #d5dbe3;
+  --grid-line: rgba(220, 232, 245, 0.14);
+  --chart-ink: #e7eef7;
+}
+
+/* ════════ Quiet · Light ════════ */
+:root[data-skin="quiet"] {
+  --bg: #F1F0EE;
+  --surface: #FBFAF8;
+  --surface-alt: #F4F3F0;
+  --sunk: #ECEAE6;
+  --ink: #211F1C;
+  --ink2: #605C55;
+  --ink3: #938E85;
+  --border-c: #E2DFD9;
+  --accent: #5B6BB5;
+  --accent-soft: #E7E8F4;
+  --accent-ink: #414F95;
+  --on-accent: #FFFFFF;
+  --good: #4F7E5C;  --good-soft: #E6EEE7;
+  --warn: #B0823A;  --warn-soft: #F1E8D6;
+  --alert: #B65A52; --alert-soft: #F2E2E0;
+  --ring: #5B6BB5;
+}
+/* ════════ Quiet · Dark ════════ */
+:root[data-skin="quiet"][data-theme="dark"] {
+  --bg: #15140F;
+  --surface: #1F1E19;
+  --surface-alt: #26241E;
+  --sunk: #1A1914;
+  --ink: #EDEAE2;
+  --ink2: #A6A199;
+  --ink3: #736E66;
+  --border-c: #312E27;
+  --accent: #929DE0;
+  --accent-soft: #22243A;
+  --accent-ink: #C2C8F2;
+  --on-accent: #12152B;
+  --good: #7FB089;  --good-soft: #1C271D;
+  --warn: #D4A862;  --warn-soft: #272015;
+  --alert: #D78981; --alert-soft: #2A1B19;
+  --ring: #929DE0;
+}
+
+/* ════════ Hearth · Light ════════ */
+:root[data-skin="hearth"] {
+  --bg: #F0E9DF;
+  --surface: #FBF6EF;
+  --surface-alt: #F4EDE2;
+  --sunk: #EBE2D5;
+  --ink: #2E2820;
+  --ink2: #6B6055;
+  --ink3: #9C9082;
+  --border-c: #E4D9C9;
+  --accent: #C06A4E;
+  --accent-soft: #F3E2DA;
+  --accent-ink: #9A4F36;
+  --on-accent: #FFFFFF;
+  --good: #6E8A5A;  --good-soft: #E9EEDF;
+  --warn: #C2913C;  --warn-soft: #F4EAD3;
+  --alert: #BC5848; --alert-soft: #F4E0DB;
+  --ring: #C06A4E;
+}
+/* ════════ Hearth · Dark ════════ */
+:root[data-skin="hearth"][data-theme="dark"] {
+  --bg: #171108;
+  --surface: #221B11;
+  --surface-alt: #2A2115;
+  --sunk: #1C150C;
+  --ink: #EFE7DA;
+  --ink2: #AC9F8C;
+  --ink3: #7A6E5C;
+  --border-c: #352A1B;
+  --accent: #E08D6E;
+  --accent-soft: #2E2014;
+  --accent-ink: #F2B79E;
+  --on-accent: #2A1408;
+  --good: #9DB87F;  --good-soft: #212818;
+  --warn: #DCAE5C;  --warn-soft: #2A2114;
+  --alert: #E0887A; --alert-soft: #2C1A14;
+  --ring: #E08D6E;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* manipulation = pan + PINCH-ZOOM allowed (older patients need to magnify),
+     only the 300 ms double-tap zoom is suppressed. */
+  touch-action: manipulation;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font-sans); }
+input, select, textarea { font-family: var(--font-sans); }
+
+/* ═══════ Beating-heart logo motion ═══════ */
+@keyframes hb {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.14); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.08); }
+  50% { transform: scale(1); }
+}
+@keyframes hbpulse {
+  0%, 100% { opacity: 0.45; }
+  18% { opacity: 1; }
+  55% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lhs-heartlogo svg, .lhs-heartlogo svg * { animation: none !important; }
+}
+
+/* ═══════ Responsive grids ═══════
+   Driven by the nearest .appcontent container's inline width (so they react to
+   the layout column, not just the viewport). Wrap page/scroll roots in .appcontent. */
+.appcontent { container-type: inline-size; }
+.grid-main-aside { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+.grid-vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(186px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+@container (max-width: 900px) {
+  .grid-main-aside { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-hero { grid-template-columns: 1fr; gap: 34px; }
+}
+@container (max-width: 680px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .hide-narrow { display: none !important; }
+}
+/* Viewport fallback for grids used outside an .appcontent container. */
+@media (max-width: 760px) {
+  .grid-main-aside, .grid-3, .grid-hero { grid-template-columns: 1fr !important; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* ═══════ Scrollbar — thin, floating ═══════ */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(128,140,155,0.4);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(128,140,155,0.6); }
+
+/* PWA standalone mode */
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top); }
+}
+
+/* Mobile bottom nav safe area */
+.mobile-bottom-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
+
+/* ═══════ Mobile responsive tweaks ═══════ */
+@media (max-width: 768px) {
+  :root { --sidebar-width: 0px; }
+
+  h1 { font-size: 22px !important; line-height: 1.2; }
+  h2 { font-size: 19px !important; }
+
+  .mobile-stack { flex-direction: column !important; align-items: stretch !important; }
+  .mobile-full { width: 100% !important; }
+  .mobile-hide { display: none !important; }
+
+  table { font-size: 13px; }
+
+  input, select, textarea, button { min-height: 44px; }
+}
+
+/* Large tap targets for nav */
+.mobile-nav-tab { -webkit-tap-highlight-color: transparent; }
+
+
+/* ── Print / PDF (Block 4 §5.5) ────────────────────────────────────────────
+   A wear report has to survive being printed and put in a paper file: that is
+   still how a cardiologist shares a finding with a colleague here. Controls
+   disappear, panels stop breaking across pages, and the ECG grid keeps its
+   colour (a strip printed without its grid loses the scale that makes it
+   readable). */
+@media print {
+  .no-print { display: none !important; }
+  nav, aside, header button { display: none !important; }
+  section { break-inside: avoid; page-break-inside: avoid; }
+  svg { max-width: 100% !important; }
+  body { background: #fff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

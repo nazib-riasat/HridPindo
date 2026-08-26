@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets — never commit real values
+.env
+.env.local
+secure/
+src/lib/gcp-tts-sa.json
+
+# Build output
+dist/
+dev-dist/
+.vercel
+
+# iOS: real Supabase config stays out of VCS (use Config/Supabase.example.plist)
+ios/HridPindo/Config/Supabase.plist
+ios/HridPindo.xcodeproj/xcuserdata/
+ios/HridPindo.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Android: real credentials live in android/local.properties (untracked);
+# android/.gitignore additionally covers build/, .gradle/, google-services.json is
+# per-developer — see docs/configuration.md
+android/local.properties
+android/app/google-services.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

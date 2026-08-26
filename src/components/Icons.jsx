@@ -1,4 +1,4 @@
-/* icons.jsx — HridPindo rounded thick-line icon set (LocoHeartSync redesign).
+/* icons.jsx — HridPindo rounded thick-line icon set.
    All icons: 24px grid, stroke = currentColor, round caps/joins, no fill.
    Friendly + legible for older users; inherits theme color via CSS `color`.
    Each icon takes { size = 24, sw = 2, style, ...rest }. */

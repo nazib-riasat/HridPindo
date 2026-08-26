@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 /* ═══════════════════════════════════════════════════════════
-   Shared UI primitives — calm-clinical (LocoHeartSync) treatments.
+   Shared UI primitives — calm-clinical treatments.
    All colors come from semantic CSS vars so light/dark both hold up.
    Tone helper maps a semantic tone → [soft background, ink/foreground].
    ═══════════════════════════════════════════════════════════ */

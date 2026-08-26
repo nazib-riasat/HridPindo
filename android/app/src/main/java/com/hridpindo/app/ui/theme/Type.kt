@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.sp
 import com.hridpindo.app.R
 
 /**
- * DM Sans — the LocoHeartSync brand font (same as the web app + the design mockup).
+ * DM Sans — the HridPindo brand font (same as the web app).
  * Bundled as a single variable TTF (res/font/dm_sans.ttf, wght axis); each weight is
  * instantiated via FontVariation so bold really is DM Sans Bold, not faux-bold.
  * Bangla glyphs are not in DM Sans — the system font fills in automatically, which
